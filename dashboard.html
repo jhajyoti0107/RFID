@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - RFID Child Safety Solutions</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <h1>RFID Child Safety Dashboard</h1>
+                </div>
+                <nav class="nav">
+                    <ul class="nav-menu">
+                        <li><span id="user-info" class="nav-link">Loading...</span></li>
+                        <li><button id="logout" class="btn btn--outline">Logout</button></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <section class="dashboard-section">
+        <div class="container">
+            <div class="section-header" style="margin-top: 20px;">
+                <h2 style="font-size: 28px; font-weight: 600; color: var(--color-text);">RFID Child Safety Monitoring Dashboard</h2>
+                <p style="font-size: 16px; color: var(--color-text-secondary); margin-top: 10px;">Real-time tracking and health monitoring for complete child protection</p>
+            </div>
+            
+            <!-- Overview Stats (Clickable Tabs) -->
+            <div class="features-grid">
+                <div class="feature-card tab-card" onclick="showTab('devices')" style="cursor: pointer;">
+                    <div class="feature-icon">📱</div>
+                    <h3>Connected Devices</h3>
+                    <p class="dashboard-stat">3 Active</p>
+                    <p style="font-size: 12px; color: var(--color-text-secondary); margin-top: 8px;">2 Smart Watches, 1 Wristband</p>
+                </div>
+                <div class="feature-card tab-card" onclick="showTab('location')" style="cursor: pointer;">
+                    <div class="feature-icon">📍</div>
+                    <h3>Location Tracking</h3>
+                    <p class="dashboard-stat">96% Accuracy</p>
+                    <p style="font-size: 12px; color: var(--color-text-secondary); margin-top: 8px;">GPS + RFID Active</p>
+                </div>
+                <div class="feature-card tab-card" onclick="showTab('health')" style="cursor: pointer;">
+                    <div class="feature-icon">💗</div>
+                    <h3>Health Monitoring</h3>
+                    <p class="dashboard-stat">All Normal</p>
+                    <p style="font-size: 12px; color: var(--color-text-secondary); margin-top: 8px;">Heart Rate, SpO2, Temp</p>
+                </div>
+                <div class="feature-card tab-card" onclick="showTab('geofences')" style="cursor: pointer;">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Active Geofences</h3>
+                    <p class="dashboard-stat">5 Zones</p>
+                    <p style="font-size: 12px; color: var(--color-text-secondary); margin-top: 8px;">School, Home, Park</p>
+                </div>
+            </div>
+
+            <!-- Tab Content Areas -->
+            <div class="dashboard-content" style="margin-top: 40px;">
+                
+                <!-- Connected Devices Tab -->
+                <div id="tab-devices" class="tab-content active">
+                    <h3 style="margin-bottom: 20px; font-size: 20px;">Connected Devices Details</h3>
+                    <div class="features-grid">
+                        <div class="card">
+                            <div class="card__body">
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
+                                    <div>
+                                        <h4>Emma's Smart Watch</h4>
+                                        <span style="font-size: 12px; color: var(--color-success); background: rgba(var(--color-success-rgb), 0.1); padding: 4px 8px; border-radius: 4px;">Active</span>
+                                    </div>
+                                    <div style="font-size: 24px;">⌚</div>
+                                </div>
+                                <div style="font-size: 13px; line-height: 1.8;">
+                                    <p><strong>Device ID:</strong> RFID-SW-001</p>
+                                    <p><strong>Type:</strong> Smart Safety Watch</p>
+                                    <p><strong>RFID Frequency:</strong> 13.56 MHz (HF)</p>
+                                    <p><strong>GPS Module:</strong> Active</p>
+                                    <p><strong>Battery:</strong> 67% (2 days remaining)</p>
+                                    <p><strong>Last Sync:</strong> 2 minutes ago</p>
+                                    <p><strong>Firmware:</strong> v2.4.1</p>
+                                    <p><strong>Child:</strong> Emma Johnson, Age 8</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__body">
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
+                                    <div>
+                                        <h4>Lucas's Smart Watch</h4>
+                                        <span style="font-size: 12px; color: var(--color-success); background: rgba(var(--color-success-rgb), 0.1); padding: 4px 8px; border-radius: 4px;">Active</span>
+                                    </div>
+                                    <div style="font-size: 24px;">⌚</div>
+                                </div>
+                                <div style="font-size: 13px; line-height: 1.8;">
+                                    <p><strong>Device ID:</strong> RFID-SW-002</p>
+                                    <p><strong>Type:</strong> Smart Safety Watch</p>
+                                    <p><strong>RFID Frequency:</strong> 13.56 MHz (HF)</p>
+                                    <p><strong>GPS Module:</strong> Active</p>
+                                    <p><strong>Battery:</strong> 45% (1 day remaining)</p>
+                                    <p><strong>Last Sync:</strong> 1 minute ago</p>
+                                    <p><strong>Firmware:</strong> v2.4.1</p>
+                                    <p><strong>Child:</strong> Lucas Martinez, Age 10</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__body">
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
+                                    <div>
+                                        <h4>Sophia's Wristband</h4>
+                                        <span style="font-size: 12px; color: var(--color-success); background: rgba(var(--color-success-rgb), 0.1); padding: 4px 8px; border-radius: 4px;">Active</span>
+                                    </div>
+                                    <div style="font-size: 24px;">📿</div>
+                                </div>
+                                <div style="font-size: 13px; line-height: 1.8;">
+                                    <p><strong>Device ID:</strong> RFID-WB-003</p>
+                                    <p><strong>Type:</strong> RFID Safety Wristband</p>
+                                    <p><strong>RFID Frequency:</strong> 860-960 MHz (UHF)</p>
+                                    <p><strong>GPS Module:</strong> Active</p>
+                                    <p><strong>Battery:</strong> 89% (8 days remaining)</p>
+                                    <p><strong>Last Sync:</strong> Just now</p>
+                                    <p><strong>Firmware:</strong> v1.9.2</p>
+                                    <p><strong>Child:</strong> Sophia Chen, Age 6</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <button class="btn btn--primary">Add New Device</button>
+                        <button class="btn btn--outline" style="margin-left: 10px;">Configure Devices</button>
+                    </div>
+                </div>
+
+                <!-- Location Tracking Tab -->
+                <div id="tab-location" class="tab-content">
+                    <h3 style="margin-bottom: 20px; font-size: 20px;">Real-Time Location Tracking</h3>
+                    <div class="card" style="margin-bottom: 20px;">
+                        <div class="card__body">
+                            <h4 style="margin-bottom: 15px;">GPS Tracking System</h4>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; font-size: 13px;">
+                                <div>
+                                    <p><strong>Status:</strong> <span style="color: var(--color-success);">Active</span></p>
+                                    <p><strong>Satellites Connected:</strong> 12</p>
+                                    <p><strong>Signal Strength:</strong> Excellent</p>
+                                </div>
+                                <div>
+                                    <p><strong>Update Frequency:</strong> 30 seconds</p>
+                                    <p><strong>Accuracy:</strong> ±3 meters</p>
+                                    <p><strong>Coverage:</strong> Global</p>
+                                </div>
+                                <div>
+                                    <p><strong>Tracking Method:</strong> GPS + RFID</p>
+                                    <p><strong>Combined Accuracy:</strong> 96%</p>
+                                    <p><strong>RFID Range:</strong> 100 meters</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 style="margin-bottom: 15px;">Current Locations</h4>
+                    <div class="features-grid">
+                        <div class="card">
+                            <div class="card__body">
+                                <h4 style="margin-bottom: 10px;">📍 Emma</h4>
+                                <div style="font-size: 13px; line-height: 1.8;">
+                                    <p><strong>Location:</strong> Lincoln Elementary School</p>
+                                    <p><strong>Address:</strong> 1234 Oak Street, Springfield</p>
+                                    <p><strong>Coordinates:</strong> 40.7128° N, 74.0060° W</p>
+                                    <p><strong>Status:</strong> Inside School Geofence</p>
+                                    <p><strong>Speed:</strong> Stationary</p>
+                                    <p><strong>Distance from Home:</strong> 2.3 km</p>
+                                    <p style="color: var(--color-text-secondary); font-size: 11px; margin-top: 8px;">Last updated: 2 minutes ago</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__body">
+                                <h4 style="margin-bottom: 10px;">📍 Lucas</h4>
+                                <div style="font-size: 13px; line-height: 1.8;">
+                                    <p><strong>Location:</strong> Riverside Park</p>
+                                    <p><strong>Address:</strong> 456 River Road, Springfield</p>
+                                    <p><strong>Coordinates:</strong> 40.7589° N, 73.9851° W</p>
+                                    <p><strong>Status:</strong> Inside Park Geofence</p>
+                                    <p><strong>Speed:</strong> Walking (3 km/h)</p>
+                                    <p><strong>Distance from Home:</strong> 1.7 km</p>
+                                    <p style="color: var(--color-text-secondary); font-size: 11px; margin-top: 8px;">Last updated: 1 minute ago</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__body">
+                                <h4 style="margin-bottom: 10px;">📍 Sophia</h4>
+                                <div style="font-size: 13px; line-height: 1.8;">
+                                    <p><strong>Location:</strong> Home</p>
+                                    <p><strong>Address:</strong> 789 Maple Avenue, Springfield</p>
+                                    <p><strong>Coordinates:</strong> 40.7489° N, 73.9680° W</p>
+                                    <p><strong>Status:</strong> Inside Home Geofence</p>
+                                    <p><strong>Speed:</strong> Stationary</p>
+                                    <p><strong>Distance from Home:</strong> 0 km</p>
+                                    <p style="color: var(--color-text-secondary); font-size: 11px; margin-top: 8px;">Last updated: Just now</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <button class="btn btn--primary">View Map</button>
+                        <button class="btn btn--outline" style="margin-left: 10px;">Location History</button>
+                    </div>
+                </div>
+
+                <!-- Health Monitoring Tab -->
+                <div id="tab-health" class="tab-content">
+                    <h3 style="margin-bottom: 20px; font-size: 20px;">Health Monitoring System</h3>
+                    <div class="card" style="margin-bottom: 20px;">
+                        <div class="card__body">
+                            <h4 style="margin-bottom: 15px;">Health Monitoring Features</h4>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; font-size: 13px;">
+                                <div>
+                                    <p><strong>Heart Rate Monitor:</strong> Active</p>
+                                    <p><strong>Range:</strong> 30-240 BPM</p>
+                                    <p><strong>Accuracy:</strong> 98%</p>
+                                </div>
+                                <div>
+                                    <p><strong>SpO2 Monitor:</strong> Active</p>
+                                    <p><strong>Range:</strong> 65-100%</p>
+                                    <p><strong>Method:</strong> Photoplethysmography</p>
+                                </div>
+                                <div>
+                                    <p><strong>Temperature Sensor:</strong> Active</p>
+                                    <p><strong>Method:</strong> Infrared</p>
+                                    <p><strong>Update:</strong> Continuous</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 style="margin-bottom: 15px;">Current Health Status</h4>
+                    <div class="features-grid">
+                        <div class="card">
+                            <div class="card__body">
+                                <h4 style="margin-bottom: 10px;">💗 Emma's Health</h4>
+                                <div style="font-size: 13px; line-height: 1.8;">
+                                    <p><strong>Heart Rate:</strong> <span style="color: var(--color-success);">82 BPM</span> (Normal)</p>
+                                    <p><strong>Blood Oxygen (SpO2):</strong> <span style="color: var(--color-success);">98%</span> (Excellent)</p>
+                                    <p><strong>Body Temperature:</strong> <span style="color: var(--color-success);">36.8°C</span> (Normal)</p>
+                                    <p><strong>Activity Level:</strong> Moderate</p>
+                                    <p><strong>Steps Today:</strong> 4,235 steps</p>
+                                    <p><strong>Calories Burned:</strong> 185 kcal</p>
+                                    <p><strong>Sleep Last Night:</strong> 9.5 hours</p>
+                                    <p style="margin-top: 10px; padding: 8px; background: rgba(var(--color-success-rgb), 0.1); border-radius: 4px; color: var(--color-success);">✓ All vitals normal</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__body">
+                                <h4 style="margin-bottom: 10px;">💗 Lucas's Health</h4>
+                                <div style="font-size: 13px; line-height: 1.8;">
+                                    <p><strong>Heart Rate:</strong> <span style="color: var(--color-success);">95 BPM</span> (Slightly Elevated)</p>
+                                    <p><strong>Blood Oxygen (SpO2):</strong> <span style="color: var(--color-success);">99%</span> (Excellent)</p>
+                                    <p><strong>Body Temperature:</strong> <span style="color: var(--color-success);">37.1°C</span> (Normal)</p>
+                                    <p><strong>Activity Level:</strong> High (Playing)</p>
+                                    <p><strong>Steps Today:</strong> 7,892 steps</p>
+                                    <p><strong>Calories Burned:</strong> 312 kcal</p>
+                                    <p><strong>Sleep Last Night:</strong> 8.2 hours</p>
+                                    <p style="margin-top: 10px; padding: 8px; background: rgba(var(--color-success-rgb), 0.1); border-radius: 4px; color: var(--color-success);">✓ All vitals normal (active)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__body">
+                                <h4 style="margin-bottom: 10px;">💗 Sophia's Health</h4>
+                                <div style="font-size: 13px; line-height: 1.8;">
+                                    <p><strong>Heart Rate:</strong> <span style="color: var(--color-success);">75 BPM</span> (Normal)</p>
+                                    <p><strong>Blood Oxygen (SpO2):</strong> <span style="color: var(--color-success);">97%</span> (Good)</p>
+                                    <p><strong>Body Temperature:</strong> <span style="color: var(--color-success);">36.6°C</span> (Normal)</p>
+                                    <p><strong>Activity Level:</strong> Low (Resting)</p>
+                                    <p><strong>Steps Today:</strong> 2,156 steps</p>
+                                    <p><strong>Calories Burned:</strong> 98 kcal</p>
+                                    <p><strong>Sleep Last Night:</strong> 10.5 hours</p>
+                                    <p style="margin-top: 10px; padding: 8px; background: rgba(var(--color-success-rgb), 0.1); border-radius: 4px; color: var(--color-success);">✓ All vitals normal</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <button class="btn btn--primary">View Health Reports</button>
+                        <button class="btn btn--outline" style="margin-left: 10px;">Configure Alerts</button>
+                    </div>
+                </div>
+
+                <!-- Geofences Tab -->
+                <div id="tab-geofences" class="tab-content">
+                    <h3 style="margin-bottom: 20px; font-size: 20px;">Geofence Management</h3>
+                    <div class="card" style="margin-bottom: 20px;">
+                        <div class="card__body">
+                            <h4 style="margin-bottom: 10px;">What are Geofences?</h4>
+                            <p style="font-size: 13px; line-height: 1.6;">
+                                Geofences are virtual boundaries set around real-world geographic areas. You'll receive instant alerts when your child enters or exits these designated safe zones, providing an extra layer of security and peace of mind.
+                            </p>
+                        </div>
+                    </div>
+
+                    <h4 style="margin-bottom: 15px;">Active Geofence Zones</h4>
+                    <div class="features-grid">
+                        <div class="card">
+                            <div class="card__body">
+                                <h4 style="margin-bottom: 10px;">🏠 Home Zone</h4>
+                                <div style="font-size: 13px; line-height: 1.8;">
+                                    <p><strong>Address:</strong> 789 Maple Avenue</p>
+                                    <p><strong>Radius:</strong> 100 meters</p>
+                                    <p><strong>Status:</strong> <span style="color: var(--color-success);">Active</span></p>
+                                    <p><strong>Children Inside:</strong> Sophia</p>
+                                    <p><strong>Alert Type:</strong> Entry & Exit</p>
+                                    <p><strong>Notifications:</strong> Push + SMS</p>
+                                    <p style="color: var(--color-text-secondary); font-size: 11px; margin-top: 8px;">Created: Jan 15, 2025</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__body">
+                                <h4 style="margin-bottom: 10px;">🏫 School Zone</h4>
+                                <div style="font-size: 13px; line-height: 1.8;">
+                                    <p><strong>Address:</strong> Lincoln Elementary School</p>
+                                    <p><strong>Radius:</strong> 150 meters</p>
+                                    <p><strong>Status:</strong> <span style="color: var(--color-success);">Active</span></p>
+                                    <p><strong>Children Inside:</strong> Emma</p>
+                                    <p><strong>Alert Type:</strong> Entry & Exit</p>
+                                    <p><strong>Notifications:</strong> Push</p>
+                                    <p style="color: var(--color-text-secondary); font-size: 11px; margin-top: 8px;">Created: Jan 20, 2025</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__body">
+                                <h4 style="margin-bottom: 10px;">🌳 Park Zone</h4>
+                                <div style="font-size: 13px; line-height: 1.8;">
+                                    <p><strong>Address:</strong> Riverside Park</p>
+                                    <p><strong>Radius:</strong> 200 meters</p>
+                                    <p><strong>Status:</strong> <span style="color: var(--color-success);">Active</span></p>
+                                    <p><strong>Children Inside:</strong> Lucas</p>
+                                    <p><strong>Alert Type:</strong> Entry & Exit</p>
+                                    <p><strong>Notifications:</strong> Push</p>
+                                    <p style="color: var(--color-text-secondary); font-size: 11px; margin-top: 8px;">Created: Feb 5, 2025</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__body">
+                                <h4 style="margin-bottom: 10px;">🏃 Sports Center</h4>
+                                <div style="font-size: 13px; line-height: 1.8;">
+                                    <p><strong>Address:</strong> Springfield Sports Complex</p>
+                                    <p><strong>Radius:</strong> 120 meters</p>
+                                    <p><strong>Status:</strong> <span style="color: var(--color-success);">Active</span></p>
+                                    <p><strong>Children Inside:</strong> None</p>
+                                    <p><strong>Alert Type:</strong> Entry Only</p>
+                                    <p><strong>Notifications:</strong> Push</p>
+                                    <p style="color: var(--color-text-secondary); font-size: 11px; margin-top: 8px;">Created: Mar 1, 2025</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__body">
+                                <h4 style="margin-bottom: 10px;">👵 Grandparents' House</h4>
+                                <div style="font-size: 13px; line-height: 1.8;">
+                                    <p><strong>Address:</strong> 234 Pine Street</p>
+                                    <p><strong>Radius:</strong> 80 meters</p>
+                                    <p><strong>Status:</strong> <span style="color: var(--color-success);">Active</span></p>
+                                    <p><strong>Children Inside:</strong> None</p>
+                                    <p><strong>Alert Type:</strong> Entry & Exit</p>
+                                    <p><strong>Notifications:</strong> Push + SMS</p>
+                                    <p style="color: var(--color-text-secondary); font-size: 11px; margin-top: 8px;">Created: Jan 10, 2025</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <button class="btn btn--primary">Create New Geofence</button>
+                        <button class="btn btn--outline" style="margin-left: 10px;">Edit Zones</button>
+                        <button class="btn btn--outline" style="margin-left: 10px;">Alert Settings</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 RFID Child Safety Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        window.location.href = "index.html";
+    }
+
+    async function loadUser() {
+        try {
+            const res = await fetch("http://localhost:5000/api/dashboard", {
+                headers: { "Authorization": `Bearer ${token}` }
+            });
+
+            const data = await res.json();
+
+            if (res.status !== 200) {
+                alert("Session expired!");
+                localStorage.clear();
+                window.location.href = "index.html";
+                return;
+            }
+
+            document.getElementById("user-info").innerText =
+                "Logged in as: " + data.user.name;
+
+        } catch (err) {
+            alert("Server error!");
+            console.error(err);
+        }
+    }
+
+    loadUser();
+
+    document.getElementById("logout").onclick = () => {
+        localStorage.clear();
+        window.location.href = "index.html";
+    };
+
+    // Tab switching functionality
+    function showTab(tabName) {
+        // Hide all tab contents
+        const allTabs = document.querySelectorAll('.tab-content');
+        allTabs.forEach(tab => tab.classList.remove('active'));
+        
+        // Remove active state from all tab cards
+        const allCards = document.querySelectorAll('.tab-card');
+        allCards.forEach(card => card.classList.remove('active-tab'));
+        
+        // Show selected tab
+        const selectedTab = document.getElementById('tab-' + tabName);
+        if (selectedTab) {
+            selectedTab.classList.add('active');
+        }
+        
+        // Highlight selected card
+        event.currentTarget.classList.add('active-tab');
+        
+        // Scroll to content
+        selectedTab.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // Show devices tab by default
+    window.addEventListener('DOMContentLoaded', () => {
+        showTab('devices');
+        document.querySelector('.tab-card').classList.add('active-tab');
+    });
+    </script>
+</body>
+</html>
